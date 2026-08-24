@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGEDdocumentos.seep.gob.mx</title>
+
+  <style>
+    /* =========================================================
+       CSS PARA PRACTICAR
+       Cambia estos valores para aprender colores y estilos.
+       ========================================================= */
+
+    :root {
+      --color-principal: #611232;
+      --color-secundario: #10312b;
+      --color-acento: #bc955c;
+      --color-fondo: #f4f4f4;
+      --color-blanco: #ffffff;
+      --color-texto: #333333;
+      --color-boton: #611232;
+      --color-boton-hover: #8a1748;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+    }
+
+    /* BARRA SUPERIOR */
+    .topbar {
+      background: var(--color-principal);
+      color: var(--color-blanco);
+      padding: 12px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .menu a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 15px;
+    }
+
+    .menu a:hover {
+      text-decoration: underline;
+      color: var(--color-acento);
+    }
+
+    /* ENCABEZADO */
+    .hero {
+      background: var(--color-secundario);
+      color: white;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 32px;
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: normal;
+    }
+
+    /* MIGAS DE PAN */
+    .breadcrumb {
+      max-width: 1000px;
+      margin: 25px auto 10px;
+      padding: 0 20px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* TARJETA PRINCIPAL */
+    .card {
+      max-width: 1000px;
+      margin: 20px auto 50px;
+      background: white;
+      padding: 35px;
+      border-radius: 8px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.12);
+    }
+
+    .card h3 {
+      color: var(--color-principal);
+      border-bottom: 3px solid var(--color-acento);
+      padding-bottom: 10px;
+    }
+
+    .formulario {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .formulario input {
+      flex: 1;
+      min-width: 250px;
+      padding: 13px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 4px;
+      padding: 13px 25px;
+      cursor: pointer;
+      font-size: 16px;
+      color: white;
+      background: var(--color-boton);
+    }
+
+    .btn:hover {
+      background: var(--color-boton-hover);
+    }
+
+    .btn-secundario {
+      background: #777;
+    }
+
+    .info {
+      margin-top: 25px;
+      padding: 15px;
+      background: #e9f5f7;
+      border-left: 5px solid var(--color-acento);
+      border-radius: 4px;
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+      background: var(--color-secundario);
+      color: white;
+      padding: 30px 6%;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--color-acento);
+    }
+
+    /* =========================================================
+       PANEL DE PRÁCTICA
+       Puedes ocultarlo eliminando <aside class="editor">...</aside>
+       ========================================================= */
+
+    .editor {
+      position: fixed;
+      right: 15px;
+      bottom: 15px;
+      width: 310px;
+      max-width: calc(100vw - 30px);
+      background: white;
+      border: 2px solid var(--color-principal);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.25);
+      z-index: 9999;
+    }
+
+    .editor h3 {
+      margin-top: 0;
+      color: var(--color-principal);
+    }
+
+    .editor label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .editor input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+    }
+
+    .editor input[type="color"] {
+      width: 100%;
+      height: 35px;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    .editor button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background: var(--color-principal);
+      color: white;
+    }
+
+    .nota {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 700px) {
+      .editor {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin: 20px auto;
+      }
+    }
+
+    /* =========================================================
+       DETALLE DEL DOCUMENTO
+       Formato de práctica basado en la imagen proporcionada.
+       ========================================================= */
+
+    .detalle-documento {
+      width: 100%;
+      margin-top: 30px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333;
+    }
+
+    .detalle-fila {
+      display: grid;
+      grid-template-columns: 31% 69%;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 23px;
+      line-height: 1.25;
+    }
+
+    .detalle-etiqueta {
+      padding-right: 20px;
+    }
+
+    .detalle-valor {
+      padding-left: 0;
+    }
+
+    .cajas-resumen {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 118px;
+      margin-left: 29%;
+      margin-top: 12px;
+    }
+
+    .caja-resumen {
+      min-height: 190px;
+      border-radius: 6px;
+      text-align: center;
+      padding: 40px 20px 25px;
+      font-size: 23px;
+      line-height: 1.65;
+    }
+
+    .caja-promedio {
+      background: #dff0d8;
+      border: 1px solid #c8dfbd;
+      color: #4d7f50;
+    }
+
+    .caja-estatus {
+      background: #d9edf7;
+      border: 1px solid #b9dce8;
+      color: #39708f;
+    }
+
+    .caja-resumen strong {
+      font-weight: normal;
+    }
+
+    @media (max-width: 900px) {
+      .detalle-fila {
+        grid-template-columns: 1fr;
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+
+      .detalle-etiqueta {
+        font-weight: bold;
+        padding-bottom: 3px;
+      }
+
+      .cajas-resumen {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-left: 0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       HTML: aquí puedes cambiar palabras directamente.
+       Ejemplo:
+       <div class="logo">SIGED</div>
+       cambia SIGED por el texto que quieras.
+       ========================================================= -->
+
+  <header class="topbar">
+    <div class="logo" id="logo">SIGED</div>
+
+    <nav class="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#consultas">Consultas</a>
+      <a href="#informacion">Información</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <h1 id="titulo">Sistema de Información y Gestión Educativa</h1>
+    <h2 id="subtitulo">Validación de documentos académicos electrónicos</h2>
+  </section>
+
+  <div class="breadcrumb">
+    Inicio &nbsp;›&nbsp; Consultas &nbsp;›&nbsp; Documentos académicos electrónicos
+  </div>
+
+  <main class="card" id="consultas">
+    <h3 id="tituloConsulta">Consulta de documentos</h3>
+
+    <p id="descripcion">
+      Ingresa el folio del documento para realizar una consulta.
+    </p>
+
+    <form class="formulario" onsubmit="consultar(event)">
+      <input
+        id="folio"
+        type="text"
+        placeholder="Ingrese el folio"
+      >
+
+      <button class="btn" type="submit">Buscar</button>
+      <button class="btn btn-secundario" type="button" onclick="restablecer()">
+        Restablecer
+      </button>
+    </form>
+
+<section class="detalle-documento" id="detalleDocumento">
+      <div class="detalle-fila">
+        <div class="detalle-etiqueta">Nombre:</div>
+        <div class="detalle-valor">Alicia De Jesus Fernandez</div>
+      </div>
+
+      <div class="detalle-fila">
+        <div class="detalle-etiqueta">Tipo de documento:</div>
+        <div class="detalle-valor">Certificado de Terminación de Estudios</div>
+      </div>
+
+      <div class="detalle-fila">
+        <div class="detalle-etiqueta">Folio:</div>
+        <div class="detalle-valor">18d7a755-f587-4ab0-9802-b260b26d4a7f</div>
+      </div>
+
+      <div class="detalle-fila">
+        <div class="detalle-etiqueta">Estudios:</div>
+        <div class="detalle-valor">Bachillerato profesional, con carrera técnica y área disciplinar extendida</div>
+      </div>
+
+      <div class="detalle-fila">
+        <div class="detalle-etiqueta">Periodo de estudios:</div>
+        <div class="detalle-valor">20/08/2018 al 30/06/2021</div>
+      </div>
+
+      <div class="detalle-fila">
+        <div class="detalle-etiqueta">Formación Laboral:</div>
+        <div class="detalle-valor">Técnico o Profesional Técnico - Administración</div>
+      </div>
+
+      <div class="detalle-fila">
+        <div class="detalle-etiqueta">Autoridad emisora:</div>
+        <div class="detalle-valor">Unidad de Educación Media Superior Tecnológica Industrial y de Servicios</div>
+      </div>
+
+      <div class="detalle-fila">
+        <div class="detalle-etiqueta">Fecha de registro en SIGED:</div>
+        <div class="detalle-valor">11/07/2022 02:30:45</div>
+      </div>
+
+      <div class="cajas-resumen">
+        <div class="caja-resumen caja-promedio">
+          <strong>Promedio:</strong><br>
+          9.0<br>
+          Nueve punto cero
+        </div>
+
+        <div class="caja-resumen caja-estatus">
+          <strong>Estatus del documento:</strong><br>
+          Vigente
+        </div>
+      </div>
+    </section>
+
+    <div class="info" id="mensaje">
+      Recuerda que los certificados estarán disponibles para su consulta
+      después de su emisión.
+    </div>
+  </main>
+
+  <footer id="informacion">
+    <p><strong>Enlaces</strong></p>
+    <p>
+      <a href="#" onclick="return false;">Datos abiertos</a> |
+      <a href="#" onclick="return false;">Marco Jurídico</a> |
+      <a href="#" onclick="return false;">Transparencia</a>
+    </p>
+    <p>Gobierno de México.</p>
+  </footer>
+
+  <!-- =========================================================
+       PANEL INTERACTIVO PARA EL CURSO
+       No es necesario para que la página funcione.
+       Sirve para practicar cambios sin tocar todavía el código.
+       ========================================================= -->
+
+
+  <script>
+    /* =========================================================
+       JAVASCRIPT
+       Aquí practicamos variables, funciones y eventos.
+       ========================================================= */
+
+    function aplicarCambios() {
+      // Cambiar palabras
+      document.getElementById("titulo").textContent =
+        document.getElementById("editTitulo").value;
+
+      document.getElementById("subtitulo").textContent =
+        document.getElementById("editSubtitulo").value;
+
+      // Cambiar colores mediante variables CSS
+      document.documentElement.style.setProperty(
+        "--color-principal",
+        document.getElementById("editPrincipal").value
+      );
+
+      document.documentElement.style.setProperty(
+        "--color-secundario",
+        document.getElementById("editSecundario").value
+      );
+
+      document.documentElement.style.setProperty(
+        "--color-acento",
+        document.getElementById("editAcento").value
+      );
+    }
+
+    function guardarCambios() {
+      localStorage.setItem("titulo", document.getElementById("editTitulo").value);
+      localStorage.setItem("subtitulo", document.getElementById("editSubtitulo").value);
+      localStorage.setItem("principal", document.getElementById("editPrincipal").value);
+      localStorage.setItem("secundario", document.getElementById("editSecundario").value);
+      localStorage.setItem("acento", document.getElementById("editAcento").value);
+
+      alert("Cambios guardados en este navegador.");
+    }
+
+    function cargarCambios() {
+      const titulo = localStorage.getItem("titulo");
+      const subtitulo = localStorage.getItem("subtitulo");
+      const principal = localStorage.getItem("principal");
+      const secundario = localStorage.getItem("secundario");
+      const acento = localStorage.getItem("acento");
+
+      if (titulo) document.getElementById("editTitulo").value = titulo;
+      if (subtitulo) document.getElementById("editSubtitulo").value = subtitulo;
+      if (principal) document.getElementById("editPrincipal").value = principal;
+      if (secundario) document.getElementById("editSecundario").value = secundario;
+      if (acento) document.getElementById("editAcento").value = acento;
+
+      if (titulo || subtitulo || principal || secundario || acento) {
+        aplicarCambios();
+      }
+    }
+
+    function restaurarCambios() {
+      localStorage.removeItem("titulo");
+      localStorage.removeItem("subtitulo");
+      localStorage.removeItem("principal");
+      localStorage.removeItem("secundario");
+      localStorage.removeItem("acento");
+
+      document.getElementById("editTitulo").value =
+        "Sistema de Información y Gestión Educativa";
+
+      document.getElementById("editSubtitulo").value =
+        "Validación de documentos académicos electrónicos";
+
+      document.getElementById("editPrincipal").value = "#611232";
+      document.getElementById("editSecundario").value = "#10312b";
+      document.getElementById("editAcento").value = "#bc955c";
+
+      aplicarCambios();
+    }
+
+    function consultar(event) {
+      event.preventDefault();
+
+      const folio = document.getElementById("folio").value.trim();
+
+      if (folio === "") {
+        document.getElementById("mensaje").textContent =
+          "Escribe un folio para realizar la consulta.";
+        return;
+      }
+
+      document.getElementById("mensaje").textContent =
+        "Consulta de práctica realizada para el folio: " + folio;
+    }
+
+    function restablecer() {
+      document.getElementById("folio").value = "";
+      document.getElementById("mensaje").textContent =
+        "Recuerda que los certificados estarán disponibles para su consulta después de su emisión.";
+    }
+
+    // Cargar automáticamente los cambios guardados.
+    cargarCambios();
+  </script>
+
+</body>
+</html>
